@@ -205,6 +205,8 @@ button.color.elegido {
     border-right: 2px dashed rgba(255, 255, 255, 0.28);
     border-radius: 0;
     cursor: default;
+    overflow: hidden;
+    min-width: 0;
 }
 
 .celda:last-child {
@@ -267,16 +269,22 @@ button.color.elegido {
 .op.por   { border-color: #5ac8fa; color: #d0f0ff; }
 .op.div   { border-color: #c792ea; color: #f0dcff; }
 
-/* Autos */
+/* Autos
+   El tamaño se calcula por el ANCHO de la casilla (no por la altura en %),
+   porque en el móvil (sobre todo Safari) la altura en % dentro de un botón
+   no se resuelve y el auto quedaba gigante o invisible. */
 .auto {
-    display: flex;
-    justify-content: center;
-    height: 84%;
+    display: block;
+    width: 36%;
+    max-width: 34px;
+    margin: 0 auto;
+    pointer-events: none;
 }
 
 .auto svg {
-    height: 100%;
-    width: auto;
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .auto.jugador svg {
