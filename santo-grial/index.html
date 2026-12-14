@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Búsqueda del Grial · Escape room de rol · El Elefante Económico</title>
+  <meta name="description" content="Escape room de rol ambientado en la leyenda artúrica: supera los retos de Merlín, saca a Excalibur de la piedra y alcanza el Santo Grial. Un juego de El Elefante Económico.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="cielo" aria-hidden="true"></div>
+
+  <header id="hud" class="oculto">
+    <div class="hud-bloque" id="hud-heroe"></div>
+    <div class="hud-bloque" id="hud-vidas" title="Vidas"></div>
+    <div class="hud-bloque" id="hud-pistas" title="Consejos de Merlín"></div>
+    <div class="hud-bloque" id="hud-inventario" title="Inventario"></div>
+  </header>
+
+  <nav id="camino" class="oculto" aria-label="Progreso de la aventura"></nav>
+
+  <main id="juego">
+    <!-- Pantalla de inicio -->
+    <section id="pantalla-inicio" class="pantalla activa">
+      <div class="titulo-wrap">
+        <p class="pre-titulo">Un escape room de rol</p>
+        <h1>La Búsqueda<br><span>del Santo Grial</span></h1>
+        <div class="ornamento">✦ ⚜ ✦</div>
+      </div>
+      <div class="pergamino">
+        <p class="cita">Camelot ha perdido su luz. Merlín te ha elegido para recorrer siete salas encantadas, sacar la espada de la piedra y alcanzar el cáliz que todos los caballeros buscaron.</p>
+
+        <div id="bloque-continuar" class="oculto">
+          <button class="btn btn-oro" id="btn-continuar">Continuar la aventura</button>
+          <p class="nota">o crea un héroe nuevo:</p>
+        </div>
+
+        <label class="etiqueta" for="nombre">¿Cuál es tu nombre, viajero?</label>
+        <input id="nombre" type="text" maxlength="20" placeholder="Sir…" autocomplete="off">
+
+        <p class="etiqueta">Elige tu senda</p>
+        <div id="clases" class="clases"></div>
+
+        <button class="btn btn-oro grande" id="btn-empezar" disabled>Partir hacia Camelot</button>
+        <p class="nota">Se juega con lógica, cálculo, adivinanzas y cultura general. Cada error cuesta una vida.</p>
+      </div>
+    </section>
+
+    <!-- Pantalla de sala -->
+    <section id="pantalla-sala" class="pantalla">
+      <div class="escena" id="escena"></div>
+      <div class="pergamino" id="panel-sala"></div>
+    </section>
+
+    <!-- Pantalla final -->
+    <section id="pantalla-final" class="pantalla">
+      <div class="escena" id="escena-final"></div>
+      <div class="pergamino" id="panel-final"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal oculto" role="dialog" aria-modal="true">
+    <div class="modal-caja" id="modal-caja"></div>
+  </div>
+
+  <footer>
+    <a href="../">← Todos los juegos</a> · El Elefante Económico
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
