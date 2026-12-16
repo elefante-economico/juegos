@@ -7,7 +7,7 @@ body {
 
 .contenedor {
     background: white;
-    max-width: 600px;
+    max-width: 900px;
     margin: auto;
     padding: 30px;
     border-radius: 10px;
@@ -20,6 +20,7 @@ body {
 
 .juegos {
     display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 16px;
     margin-top: 25px;
 }
@@ -63,4 +64,15 @@ body {
     margin-top: 6px;
     font-weight: bold;
     color: #1f8a43;
+}
+
+/* En pantallas angostas, una sola columna */
+@media (max-width: 640px) {
+    .contenedor {
+        padding: 20px 15px;
+    }
+
+    .juegos {
+        grid-template-columns: 1fr;
+    }
 }
