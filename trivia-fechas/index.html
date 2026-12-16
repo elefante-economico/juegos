@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fechas Históricas · Trivia de 10 etapas · El Elefante Económico</title>
+  <meta name="description" content="Trivia de fechas históricas en 10 etapas: de la fundación de Roma a ChatGPT. Viajá en la máquina del tiempo de El Elefante Económico.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,800;1,700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="fondo" aria-hidden="true"></div>
+  <div id="confeti" aria-hidden="true"></div>
+
+  <header id="hud" class="oculto">
+    <div class="hud-izq">
+      <div class="hud-bloque" id="hud-etapa"></div>
+      <div class="hud-bloque" id="hud-vidas" title="Vidas"></div>
+      <div class="hud-bloque" id="hud-puntos"></div>
+    </div>
+    <div class="hud-der">
+      <button class="comodin" id="btn-mitad" title="Comodín 50/50: elimina dos opciones incorrectas">50/50 <b>2</b></button>
+      <button class="comodin" id="btn-pista" title="Comodín pista">💡 <b>2</b></button>
+      <button class="icono-btn" id="btn-sonido" title="Sonido">🔊</button>
+      <button class="icono-btn" id="btn-salir" title="Volver al inicio">⌂</button>
+    </div>
+  </header>
+
+  <main id="juego">
+    <!-- Inicio -->
+    <section id="pantalla-inicio" class="pantalla activa">
+      <div class="portada">
+        <div class="dial" aria-hidden="true"><span class="digitos"><span>7</span><span>5</span><span>3</span></span> a.&nbsp;C. <span class="flecha">⟶</span> <span class="digitos"><span>2</span><span>0</span><span>2</span><span>5</span></span></div>
+        <p class="pre-titulo">Trivia · El Elefante Económico</p>
+        <h1>Fechas<br>Históricas</h1>
+        <p class="bajada">Subite a la máquina del tiempo: diez épocas, de la Antigüedad a nuestros días. Cuanto más avanzás, más cerca están los años entre sí.</p>
+      </div>
+      <div class="panel">
+        <ul class="reglas">
+          <li><span>🔟</span> <b>10 etapas</b> de dificultad creciente, con 5 preguntas cada una.</li>
+          <li><span>✅</span> Para superar una etapa necesitás <b>3 aciertos</b> (en la final, 4).</li>
+          <li><span>⏳</span> Tenés <b>3 vidas</b>: si no superás una etapa, perdés una y la repetís con preguntas nuevas.</li>
+          <li><span>⏱️</span> 20 segundos por pregunta (15 desde la etapa 8). Cuanto más rápido, más puntos.</li>
+          <li><span>🃏</span> Comodines para toda la partida: <b>2 × 50/50</b> y <b>2 pistas</b>.</li>
+        </ul>
+        <div id="bloque-continuar" class="oculto">
+          <p class="nota" id="txt-continuar"></p>
+          <button class="btn btn-principal grande" id="btn-continuar">Continuar partida</button>
+        </div>
+        <button class="btn btn-principal grande" id="btn-empezar">Encender la máquina ⚙</button>
+        <p class="nota" id="txt-record"></p>
+        <p class="nota teclas">Tip: en la computadora podés responder con las teclas 1-4 o A-D y avanzar con Enter.</p>
+      </div>
+    </section>
+
+    <!-- Mapa de etapas -->
+    <section id="pantalla-mapa" class="pantalla">
+      <ol id="ruta" class="ruta"></ol>
+      <div class="panel intro" id="etapa-intro"></div>
+    </section>
+
+    <!-- Pregunta -->
+    <section id="pantalla-pregunta" class="pantalla">
+      <div class="panel pregunta">
+        <div class="preg-cabecera">
+          <div id="preg-meta" class="preg-meta"></div>
+          <div id="preg-progreso" class="preg-progreso"></div>
+        </div>
+        <div id="reloj" class="reloj"><div class="reloj-pista"><div id="reloj-barra" class="reloj-barra"></div></div><span id="reloj-num" class="reloj-num">20</span></div>
+        <div id="preg-visual" class="preg-visual"></div>
+        <h2 id="preg-enunciado" class="preg-enunciado"></h2>
+        <p id="preg-pista" class="preg-pista oculto"></p>
+        <div id="opciones" class="opciones"></div>
+        <div id="feedback" class="feedback oculto"></div>
+      </div>
+    </section>
+
+    <!-- Resumen de etapa -->
+    <section id="pantalla-resumen" class="pantalla">
+      <div class="panel intro" id="resumen-etapa"></div>
+    </section>
+
+    <!-- Final -->
+    <section id="pantalla-final" class="pantalla">
+      <div class="panel intro" id="final"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../">← Todos los juegos</a> · El Elefante Económico
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
