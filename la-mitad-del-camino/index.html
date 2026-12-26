@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>La Mitad del Camino · El Elefante Económico</title>
+  <meta name="description" content="Aventura y acción: subí con Bruno y su robot Tuerca por un templo de cinco salas, encontrá el tesoro en la cima y animate a volver. Un juego de El Elefante Económico.">
+  <meta name="theme-color" content="#14212b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Bowlby+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+
+  <header id="hud" hidden>
+    <div id="hud-vida" aria-live="polite"></div>
+    <svg id="hud-monte" viewBox="0 0 220 62" role="img" aria-label="Progreso en la montaña"></svg>
+    <div id="hud-der">
+      <span id="hud-monedas" title="Monedas antiguas"></span>
+      <button id="btn-sonido" class="icono-btn" aria-label="Sonido">♪</button>
+      <button id="btn-pausa" class="icono-btn" aria-label="Pausa">❚❚</button>
+    </div>
+  </header>
+
+  <div id="cartel" aria-live="assertive"></div>
+  <div id="ayuda" hidden></div>
+
+  <div id="tactil" hidden>
+    <div class="lado">
+      <button data-t="izq" aria-label="Izquierda">◀</button>
+      <button data-t="der" aria-label="Derecha">▶</button>
+    </div>
+    <div class="lado">
+      <button data-t="pulso" class="solo-combate" aria-label="Pulso de Tuerca">⚡</button>
+      <button data-t="fuego" class="solo-combate fuego" aria-label="Disparar">✹</button>
+      <button data-t="salto" aria-label="Saltar">▲</button>
+    </div>
+  </div>
+
+  <button id="dialogo" hidden>
+    <canvas id="retrato" width="144" height="144" aria-hidden="true"></canvas>
+    <span class="d-texto"><b id="d-quien"></b><span id="d-que"></span></span>
+    <span class="d-sigue">Seguir ▸</span>
+  </button>
+
+  <main id="capa" hidden></main>
+
+  <noscript>Este juego necesita JavaScript.</noscript>
+  <script src="script.js"></script>
+</body>
+</html>
