@@ -1,0 +1,135 @@
+/* =====================================================================
+   La Cuerda Floja — El Elefante Económico
+   Estética: afiche de atardecer en la ciudad + diario de papel
+   ===================================================================== */
+:root {
+  color-scheme: light;
+  --noche: #0d3b46; --noche2: #0a2e37; --petroleo: #17596a; --coral: #ee6c4d; --sol: #ffd166;
+  --papel: #fffaf0; --tinta: #14282e; --gris: #50656b; --linea: #d8d3c4;
+  --verde: #2f8f5b; --rojo: #c8371e; --vos: #c8451f; --taylor: #0b7fab;
+  --tit: "Lilita One", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --dia: "Abril Fatface", Georgia, serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--noche); color: var(--papel); font: 16px/1.5 "Nunito Sans", "Segoe UI", Arial, sans-serif; overflow-x: clip; font-variant-numeric: tabular-nums; }
+h1, h2, p, ul, ol { margin: 0; padding: 0; }
+h1 { font: 400 clamp(38px, 6vw, 52px)/1.02 var(--tit); }
+h2 { font: 400 26px/1.1 var(--tit); }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; border-radius: 12px; min-height: 44px; }
+:focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
+
+#barra { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 6px 16px; background: var(--noche2); min-height: 56px; }
+.volver { color: var(--papel); text-decoration: none; font-weight: 800; padding: 10px 0; white-space: nowrap; }
+.der { display: flex; gap: 8px; }
+.chico { background: var(--petroleo); padding: 0 14px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+#hud { display: flex; align-items: center; gap: 22px; font-weight: 800; }
+.confianza { display: flex; align-items: center; gap: 10px; }
+.medidor { width: clamp(80px, 14vw, 180px); height: 14px; border-radius: 7px; background: #06222a; overflow: hidden; }
+.medidor i { display: block; height: 100%; background: var(--sol); transition: width .8s; }
+.medidor i.baja { background: var(--coral); }
+
+#escena { height: clamp(230px, 43vh, 470px); overflow: hidden; background: #f3a068; }
+#escena svg { display: block; width: 100%; height: 100%; }
+
+main { max-width: 1160px; margin: auto; padding: 24px 16px 48px; }
+
+/* Menú */
+#menu { display: grid; grid-template-columns: 5fr 6fr; gap: 32px; }
+.bajada { font-size: 18px; margin: 12px 0 18px; }
+.intro ul { list-style: none; display: grid; gap: 10px; }
+.intro li { padding-top: 10px; border-top: 1px solid #ffffff2b; }
+.intro b { color: var(--sol); }
+#lista { list-style: none; display: grid; gap: 8px; margin: 14px 0; }
+#lista button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 0 12px; text-align: left; padding: 11px 16px; background: var(--papel); color: var(--tinta); }
+#lista button:hover:not(:disabled) { background: #fff; transform: translateX(4px); }
+#lista b { font: 400 19px/1.2 var(--tit); }
+#lista small { grid-column: 1 / -1; font-size: 14px; color: var(--gris); }
+#lista button:disabled { background: var(--petroleo); color: #d5e5e8; cursor: not-allowed; }
+#lista button:disabled small { color: #d5e5e8; }
+.est { color: #b9b3a2; font-size: 18px; letter-spacing: 1px; white-space: nowrap; }
+.est b, #lista .est b { color: #b36b00; font: inherit; }
+#btn-diario { width: 100%; padding: 13px 16px; background: var(--coral); color: #2a0d04; text-align: left; }
+#btn-diario b { display: block; font: 400 19px/1.2 var(--tit); }
+#btn-diario span { font-size: 14px; }
+
+/* Partida */
+#partida { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#indicadores { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.ind { display: grid; gap: 5px; }
+.ind .fila { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 8px; }
+.ind span { font-size: 15px; font-weight: 600; }
+.ind strong { font: 400 28px/1 var(--tit); }
+.ind small { font-size: 13px; color: #cfe0e3; }
+.riel { position: relative; height: 12px; border-radius: 6px; background: #06222a; }
+.riel i { position: absolute; top: 0; bottom: 0; background: #4fb37c; border-radius: 6px; }
+.riel u { position: absolute; top: -4px; width: 6px; height: 20px; margin-left: -3px; border-radius: 3px; background: var(--papel); box-shadow: 0 0 0 2px var(--noche); transition: left .9s; }
+.riel u.mal { background: var(--coral); }
+#diario { background: var(--papel); color: var(--tinta); padding: 16px 22px 20px; border-radius: 4px; }
+.cabecera { display: flex; justify-content: space-between; gap: 12px; border-bottom: 3px double var(--tinta); padding-bottom: 6px; margin-bottom: 14px; font-size: 14px; }
+.cabecera span:first-child { font-family: var(--dia); font-size: 17px; }
+#n-titulo { font: 400 clamp(24px, 3vw, 33px)/1.1 var(--dia); outline: 0; }
+#n-bajada { margin-top: 8px; font-size: 17px; }
+#n-balance { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--linea); font-size: 15px; color: var(--gris); }
+#n-balance b { color: var(--tinta); }
+#tablero { background: var(--noche2); border-radius: 16px; padding: 16px 18px; display: grid; gap: 12px; align-content: start; }
+.tasa { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; font-weight: 600; }
+.tasa strong { font: 400 30px/1.1 var(--tit); color: var(--sol); }
+.tasa em { font-style: normal; font-size: 14px; margin-left: auto; }
+#pasos { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+#pasos button { background: var(--petroleo); font: 400 18px/1 var(--tit); padding: 0; min-height: 50px; }
+#pasos button[aria-pressed=true] { background: var(--sol); color: var(--tinta); }
+#pasos button:disabled { opacity: .35; cursor: not-allowed; }
+#t-pronostico { font-size: 15px; }
+#t-pronostico b { color: var(--sol); white-space: nowrap; }
+#btn-conf { text-align: left; padding: 10px 14px; background: transparent; box-shadow: inset 0 0 0 2px var(--petroleo); line-height: 1.3; }
+#btn-conf span { display: block; font-size: 14px; }
+#btn-conf[aria-pressed=true] { background: var(--papel); color: var(--tinta); }
+#btn-conf:disabled { cursor: default; color: #a9c3c8; }
+.principal { background: var(--coral); color: #2a0d04; font: 400 20px/1 var(--tit); min-height: 54px; padding: 0 22px; }
+.principal:hover { background: #ff8263; }
+.principal:disabled { opacity: .5; }
+
+/* Resultado */
+#fin { background: var(--papel); color: var(--tinta); border-radius: 6px; padding: clamp(18px, 3vw, 34px); display: grid; grid-template-columns: 5fr 7fr; gap: 28px; }
+#fin h2 { font-size: clamp(30px, 4vw, 42px); outline: 0; }
+#fin .est { font-size: 44px; line-height: 1.2; }
+.notas { display: flex; gap: 28px; margin: 14px 0; }
+.notas strong { display: block; font: 400 40px/1 var(--tit); }
+.notas span { font-size: 14px; color: var(--gris); }
+.leccion { background: var(--sol); padding: 14px 16px; border-radius: 10px; margin: 16px 0; }
+.botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.sec { background: #e6e1d3; padding: 0 18px; font-weight: 800; min-height: 54px; }
+#fin .graf h3 { font: 400 19px/1.2 var(--tit); margin: 0; }
+.graf + .graf { margin-top: 20px; }
+.graf { position: relative; }
+.graf svg { display: block; width: 100%; height: 170px; touch-action: pan-y; }
+.graf text { font: 600 13px "Nunito Sans", Arial, sans-serif; fill: var(--gris); }
+.graf .globo { position: absolute; top: 24px; pointer-events: none; background: var(--tinta); color: #fff; font-size: 13px; padding: 5px 9px; border-radius: 6px; white-space: nowrap; }
+.ley { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; margin-bottom: 12px; }
+.ley i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+details { margin-top: 14px; font-size: 14px; }
+summary { cursor: pointer; font-weight: 800; padding: 8px 0; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--linea); }
+th:first-child, td:first-child { text-align: left; }
+
+@media (max-width: 760px) {
+  #menu, #partida, #fin { grid-template-columns: minmax(0, 1fr); }
+  #barra { flex-wrap: wrap; }
+  #hud { order: 3; width: 100%; justify-content: space-between; font-size: 14px; }
+  #escena { height: 27vh; min-height: 200px; }
+  main { padding-top: 16px; }
+  #indicadores { gap: 12px; }
+  .ind span { font-size: 13px; } .ind strong { font-size: 23px; }
+  #diario { padding: 12px 16px 14px; }
+  #n-bajada { font-size: 16px; }
+  #pasos { gap: 4px; } #pasos button { font-size: 16px; }
+  .tasa em { margin-left: 0; width: 100%; }
+  #partida { gap: 12px; }
+  .cabecera { margin-bottom: 8px; }
+  #n-balance { margin-top: 10px; padding-top: 8px; }
+  #tablero { padding: 12px 14px; gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

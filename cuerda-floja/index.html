@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cuerda Floja · El Elefante Económico</title>
+  <meta name="claude:search" content="Juego de estrategia económica en español. El jugador preside un Banco Central y mueve la tasa de interés cada trimestre para que un elefante equilibrista, con la inflación en un balde y el desempleo en el otro, cruce una cuerda entre dos torres al atardecer. Cinco mandatos, un desafío diario y comparación con la regla de Taylor.">
+  <meta name="description" content="Sos presidente del Banco Central: mové la tasa de interés para que el elefante cruce la cuerda floja entre la inflación y el desempleo. Un juego de El Elefante Económico.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lilita+One&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="barra">
+  <a href="../" class="volver">← Juegos</a>
+  <div id="hud" hidden>
+    <span id="hud-trim"></span>
+    <span class="confianza"><span id="hud-conf-txt">Confianza</span><span class="medidor"><i id="hud-conf"></i></span></span>
+  </div>
+  <div class="der">
+    <button id="btn-sonido" class="chico" aria-pressed="true">Sonido: sí</button>
+    <button id="btn-menu" class="chico" hidden>Menú</button>
+  </div>
+</header>
+
+<div id="escena" role="img" aria-label="Un elefante equilibrista cruza una cuerda entre dos torres con una vara: de un lado cuelga el balde del desempleo y del otro el de la inflación"></div>
+
+<main>
+  <!-- Menú -->
+  <section id="menu">
+    <div class="intro">
+      <h1>La Cuerda Floja</h1>
+      <p class="bajada">Presidís el Banco Central y tenés una sola herramienta: la tasa de interés. Con ella, el elefante tiene que cruzar entre la inflación y el desempleo sin caerse.</p>
+      <ul>
+        <li><b>Si subís la tasa,</b> baja la inflación, pero sube el desempleo.</li>
+        <li><b>Si la bajás,</b> hay más empleo, pero los precios se calientan.</li>
+        <li><b>El efecto tarda:</b> la mitad llega este trimestre y la otra mitad, el próximo.</li>
+        <li><b>Fuera de la franja verde</b> perdés confianza. Si llega a cero, te caés.</li>
+      </ul>
+    </div>
+    <div class="mandatos">
+      <h2>Elegí tu mandato</h2>
+      <ol id="lista"></ol>
+      <button id="btn-diario"></button>
+    </div>
+  </section>
+
+  <!-- Partida -->
+  <section id="partida" hidden>
+    <div id="indicadores"></div>
+    <article id="diario" aria-live="polite">
+      <p class="cabecera"><span>El Trimestral</span><span id="n-fecha"></span></p>
+      <h2 id="n-titulo" tabindex="-1"></h2>
+      <p id="n-bajada"></p>
+      <p id="n-balance"></p>
+    </article>
+    <div id="tablero">
+      <div class="tasa"><span>Tasa de interés</span><strong id="t-tasa"></strong><em id="t-postura"></em></div>
+      <div id="pasos" role="group" aria-label="Cambio en la tasa, en puntos"></div>
+      <p id="t-pronostico"></p>
+      <button id="btn-conf" aria-pressed="false"><b>Dar conferencia de prensa</b><span></span></button>
+      <button id="btn-decidir" class="principal">Anunciar la decisión</button>
+    </div>
+  </section>
+
+  <!-- Resultado -->
+  <section id="fin" hidden></section>
+</main>
+
+<script src="motor.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
